@@ -1,0 +1,37 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: retailops-services
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions:
+    - missingkey=error
+  generators:
+    - git:
+        repoURL: https://github.com/hasnain3321-hub/retailops-nexus-gitops.git
+        revision: main
+        files:
+          - path: services/*/config.json
+  template:
+    metadata:
+      name: 'retailops-{{ .serviceName }}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/hasnain3321-hub/retailops-nexus-gitops.git
+        targetRevision: main
+        path: charts/retail-service
+        helm:
+          parameters:
+            - name: serviceName
+              value: '{{ .serviceName }}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: retailops-nexus
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

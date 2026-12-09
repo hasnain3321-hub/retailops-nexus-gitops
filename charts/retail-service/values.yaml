@@ -1,0 +1,6 @@
+serviceName: pos
+replicaCount: 1
+image:
+  repository: retailops-nexus
+  tag: "0.1"
+  pullPolicy: IfNotPresent
