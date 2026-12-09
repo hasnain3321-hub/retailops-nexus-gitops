@@ -1,0 +1,7 @@
+{
+  "baseline_healthy": true,
+  "failure_observed": true,
+  "recovery_observed": true,
+  "other_services_healthy_during_samples": true,
+  "injection_to_observed_recovery_seconds": 29.06
+}
